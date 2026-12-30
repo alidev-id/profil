@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Musthafa, S.Kom | Web Developer & IT Specialist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 font-bold text-lg tracking-tight text-white">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <i class="fa-solid fa-code text-sm"></i>
+        </span>
+        <span>Ali<span class="text-emerald-400">.dev</span></span>
+      </a>
+      <nav class="flex items-center gap-2 sm:gap-4 text-sm font-medium text-slate-300">
+        <a href="#tentang" class="hidden sm:inline hover:text-emerald-400 transition">Tentang</a>
+        <a href="#portofolio" class="hidden sm:inline hover:text-emerald-400 transition">Portofolio</a>
+        <a href="#kontak" class="hidden sm:inline hover:text-emerald-400 transition">Kontak</a>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-emerald-400 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved"></i> Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-20">
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-12 pb-14 sm:pt-20 sm:pb-20 text-center sm:text-left flex flex-col-reverse sm:flex-row items-center gap-8 sm:gap-12">
+      <div class="flex-1 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="prof-status">Available for Projects</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Halo, saya <br class="hidden sm:inline">
+          <span id="prof-nama" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-sky-400">Ali Musthafa, S.Kom</span>
+        </h1>
+        <p id="prof-tagline" class="text-base sm:text-lg text-slate-300 font-medium">
+          Full-Stack Web Developer & School IT Specialist
+        </p>
+        <p class="text-sm text-slate-400 flex items-center justify-center sm:justify-start gap-2">
+          <i class="fa-solid fa-location-dot text-emerald-400"></i>
+          <span id="prof-lokasi">Pragaan Daya, Sumenep, Jawa Timur</span>
+        </p>
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2">
+          <a href="#portofolio" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> Lihat Portofolio
+          </a>
+          <a id="prof-wa-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> Hubungi via WA
+          </a>
+        </div>
+      </div>
+      <div class="relative shrink-0">
+        <div class="w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-emerald-500/25 via-sky-500/15 to-slate-800 border-2 border-emerald-400/40 flex items-center justify-center shadow-2xl">
+          <span class="text-4xl sm:text-6xl font-extrabold text-emerald-400 tracking-wider">AM</span>
+        </div>
+        <div class="absolute -bottom-2 -right-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 shadow-lg text-xs font-semibold text-sky-400">
+          <i class="fa-solid fa-graduation-cap mr-1"></i> Teknik Informatika
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang & Skills -->
+    <section id="tentang" class="py-10 space-y-6 border-t border-slate-800/80">
+      <div class="space-y-2">
+        <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-user-tie text-emerald-400"></i> Tentang Saya
+        </h2>
+        <p id="prof-bio" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+          Lulusan Teknik Informatika (S.Kom) yang berfokus pada pengembangan aplikasi web mobile-first, sistem administrasi pendidikan, otomatisasi berbasis Google Apps Script, PHP/SQL, serta pengelolaan infrastruktur IT sekolah.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+        <div class="glass-card rounded-xl p-4">
+          <i class="fa-brands fa-html5 text-orange-400 text-2xl mb-2"></i>
+          <h3 class="font-bold text-sm text-white">Frontend UI</h3>
+          <p class="text-xs text-slate-400 mt-1">HTML, CSS, JS, Tailwind</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <i class="fa-solid fa-database text-emerald-400 text-2xl mb-2"></i>
+          <h3 class="font-bold text-sm text-white">Backend & DB</h3>
+          <p class="text-xs text-slate-400 mt-1">Apps Script, Sheets, PHP, SQL</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <i class="fa-solid fa-cloud-arrow-up text-sky-400 text-2xl mb-2"></i>
+          <h3 class="font-bold text-sm text-white">Deployment</h3>
+          <p class="text-xs text-slate-400 mt-1">GitHub Pages, Netlify, VS Code</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <i class="fa-solid fa-server text-purple-400 text-2xl mb-2"></i>
+          <h3 class="font-bold text-sm text-white">IT Sekolah</h3>
+          <p class="text-xs text-slate-400 mt-1">RDM, CBT, Jaringan & Admin</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portofolio -->
+    <section id="portofolio" class="py-10 space-y-6 border-t border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-briefcase text-emerald-400"></i> Portofolio Proyek
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">Kumpulan aplikasi web dan sistem yang telah saya bangun.</p>
+        </div>
+        <div id="filter-buttons" class="flex flex-wrap gap-2">
+          <button onclick="filterProjects('Semua')" data-cat="Semua" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">Semua</button>
+          <button onclick="filterProjects('Sekolah')" data-cat="Sekolah" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Sekolah</button>
+          <button onclick="filterProjects('Web App')" data-cat="Web App" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Web App</button>
+          <button onclick="filterProjects('Bisnis')" data-cat="Bisnis" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Bisnis</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm col-span-full">
+          Memuat data portofolio...
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-10 border-t border-slate-800/80">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
+        <div class="text-center space-y-1">
+          <h2 class="text-2xl font-bold text-white">Kirim Pesan Langsung</h2>
+          <p class="text-sm text-slate-400">Tertarik membuat website atau sistem berbasis spreadsheet? Tinggalkan pesan di sini.</p>
+        </div>
+        <form id="contact-form" onsubmit="submitPesan(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap</label>
+              <input type="text" id="msg-nama" required placeholder="Nama Anda" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">No. WhatsApp / Email</label>
+              <input type="text" id="msg-kontak" required placeholder="0812..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Isi Pesan / Kebutuhan Proyek</label>
+            <textarea id="msg-isi" rows="3" required placeholder="Ceritakan singkat kebutuhan Anda..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+          <button type="submit" id="btn-kirim-pesan" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+          </button>
+          <p id="msg-status" class="text-center text-xs hidden"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    &copy; 2026 Ali Musthafa, S.Kom &mdash; Sumenep, Jawa Timur.
+  </footer>
+
+  <!-- Modal Detail Proyek -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 border border-slate-700 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-cat" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400"></span>
+          <h3 id="modal-title" class="text-xl font-bold text-white mt-2"></h3>
+        </div>
+        <button onclick="closeProjectModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div id="modal-tech" class="flex flex-wrap gap-1.5"></div>
+      <div class="pt-3 flex justify-end gap-2">
+        <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">Tutup</button>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Demo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Admin Panel -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 border border-slate-700 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-lg text-white flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i> Panel Admin
+        </h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Login View -->
+      <div id="admin-login-view" class="space-y-3 py-4 max-w-xs mx-auto text-center">
+        <p class="text-xs text-slate-400">Masukkan PIN Admin Anda</p>
+        <input type="password" id="admin-pin-input" placeholder="••••••" class="w-full text-center tracking-widest rounded-xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-white focus:outline-none focus:border-emerald-400">
+        <button onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">Masuk</button>
+        <p id="admin-login-err" class="text-xs text-rose-400 hidden"></p>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="admin-dash-view" class="hidden space-y-5">
+        <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-2">
+          <button onclick="switchAdminTab('porto')" id="tab-btn-porto" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">Kelola Portofolio</button>
+          <button onclick="switchAdminTab('pesan')" id="tab-btn-pesan" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Pesan Masuk</button>
+          <button onclick="switchAdminTab('profil')" id="tab-btn-profil" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Profil</button>
+        </div>
+
+        <!-- Tab Kelola Portofolio -->
+        <div id="admin-tab-porto" class="space-y-4">
+          <form onsubmit="saveProjectForm(event)" class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="porto-form-title" class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Tambah Proyek Baru</h4>
+              <button type="button" id="btn-cancel-edit" onclick="resetProjectForm()" class="hidden text-[11px] text-slate-400 hover:text-white">Batal Edit</button>
+            </div>
+            <input type="hidden" id="edit-project-id" value="">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="new-judul" required placeholder="Judul Proyek" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+              <select id="new-kategori" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+                <option value="Web App">Web App</option>
+                <option value="Sekolah">Sekolah</option>
+                <option value="Bisnis">Bisnis</option>
+              </select>
+            </div>
+            <textarea id="new-desc" rows="2" required placeholder="Deskripsi singkat..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="new-tech" required placeholder="Tech Stack (pisah koma)" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+              <input type="text" id="new-link" placeholder="Link Demo (https://...)" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="submit" id="btn-save-project" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Simpan ke Database</button>
+              <span id="porto-admin-status" class="text-xs hidden"></span>
+            </div>
+          </form>
+          <div id="admin-project-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Tab Pesan Masuk -->
+        <div id="admin-tab-pesan" class="hidden space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+
+        <!-- Tab Profil -->
+        <div id="admin-tab-profil" class="hidden">
+          <form onsubmit="saveProfilForm(event)" class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 space-y-3">
+            <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Edit Profil Publik</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="edit-prof-nama" required placeholder="Nama" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+              <input type="text" id="edit-prof-status" required placeholder="Status" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+            </div>
+            <input type="text" id="edit-prof-tagline" required placeholder="Tagline" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="edit-prof-lokasi" required placeholder="Lokasi" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+              <input type="text" id="edit-prof-wa" required placeholder="WhatsApp (628...)" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+            </div>
+            <textarea id="edit-prof-bio" rows="3" required placeholder="Bio" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white"></textarea>
+            <div class="flex items-center gap-3">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Simpan Profil</button>
+              <span id="profil-admin-status" class="text-xs hidden"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxIC_jjzb4zqOnUH8Uz_FN-ur4haoZ7QYeQr0uaXIVjPfqeq2cbSvG1Ln2lAjGdH-aD6w/exec';
+
+    let allProjects = [];
+    let currentFilter = 'Semua';
+    let adminPin = '';
+    let profilData = {
+      nama: 'Ali Musthafa, S.Kom',
+      tagline: 'Full-Stack Web Developer & School IT Specialist',
+      lokasi: 'Pragaan Daya, Sumenep, Jawa Timur',
+      status: 'Available for Projects',
+      whatsapp: '6281234567890',
+      bio: 'Lulusan Teknik Informatika (S.Kom) yang berfokus pada pengembangan aplikasi web mobile-first, sistem administrasi pendidikan, otomatisasi berbasis Google Apps Script, PHP/SQL, serta pengelolaan infrastruktur IT sekolah.'
+    };
+
+    const FALLBACK_PROJECTS = [
+      { id: 1, judul: 'Absensi & Honorarium Guru (GPS & Selfie)', kategori: 'Sekolah', deskripsi: 'Aplikasi absensi berbasis web dengan verifikasi lokasi GPS dan kamera selfie langsung, dilengkapi perhitungan honorarium otomatis, mode KBM Harian/Ujian, serta manajemen peran Guru, Kamad, dan Operator.', techStack: 'HTML/JS, Tailwind, Apps Script, Google Sheets', linkDemo: 'https://mistarbiyatulislamiyah.github.io/absensi/', icon: 'fa-map-location-dot' },
+      { id: 2, judul: 'Portal & CMS PP. Tarbiyatul Islamiyah', kategori: 'Web App', deskripsi: 'Website profil lembaga dan sistem manajemen konten (CMS) dengan panel admin mobile-friendly, upload foto langsung ke Google Drive, live chat, dan analitik pengunjung.', techStack: 'Tailwind CSS, Apps Script, Google Sheets, Netlify', linkDemo: '#', icon: 'fa-globe' },
+      { id: 3, judul: 'Website Masjid & Transparansi Keuangan', kategori: 'Web App', deskripsi: 'Portal informasi masjid terintegrasi spreadsheet untuk mencatat pemasukan (Swadaya, Amal Jalan) dan pengeluaran secara real-time dengan fitur cetak laporan A4 PDF yang rapi.', techStack: 'HTML5, Tailwind CSS, Sheets API, Netlify', linkDemo: '#', icon: 'fa-mosque' },
+      { id: 4, judul: 'Aplikasi Inventaris & Laba Rugi (QR/Barcode)', kategori: 'Bisnis', deskripsi: 'Sistem manajemen stok toko dengan pemindaian barcode/QR via kamera HP, kalkulasi selisih dan total harga otomatis, pagination, serta fitur import & export Excel (.xlsx).', techStack: 'JavaScript, HTML5-QRCode, SheetJS, Apps Script', linkDemo: '#', icon: 'fa-boxes-stacked' },
+      { id: 5, judul: 'Tool Kwitansi Otomatis ARKAS & ERKAM', kategori: 'Sekolah', deskripsi: 'Aplikasi administrasi keuangan sekolah yang mampu mengimpor file Excel ARKAS/ERKAM untuk mencetak kwitansi format A4 lengkap dengan teks terbilang otomatis dan lampiran foto nota.', techStack: 'Apps Script, HTML/CSS Print, Excel Import', linkDemo: '#', icon: 'fa-file-invoice-dollar' }
+    ];
+
+    function isScriptConfigured() {
+      return Boolean(SCRIPT_URL) && !SCRIPT_URL.includes('PASTE_URL');
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed || trimmed === '#') return '#';
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+    }
+
+    function sanitizeIcon(icon) {
+      const trimmed = String(icon || '').trim();
+      return /^fa-[a-z0-9-]+$/i.test(trimmed) ? trimmed : 'fa-code';
+    }
+
+    function sanitizeWaNumber(wa) {
+      return String(wa || '').replace(/\D/g, '') || '6281234567890';
+    }
+
+    function applyProfilToDom(p) {
+      profilData = { ...profilData, ...(p || {}) };
+      document.getElementById('prof-nama').textContent = profilData.nama;
+      document.getElementById('prof-tagline').textContent = profilData.tagline;
+      document.getElementById('prof-lokasi').textContent = profilData.lokasi;
+      document.getElementById('prof-status').textContent = profilData.status;
+      document.getElementById('prof-bio').textContent = profilData.bio;
+      document.getElementById('prof-wa-btn').href = `https://wa.me/${sanitizeWaNumber(profilData.whatsapp)}`;
+    }
+
+    async function postToGas(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const json = await res.json();
+      if (!json || json.status !== 'success') {
+        throw new Error((json && json.message) || 'Permintaan gagal.');
+      }
+      return json;
+    }
+
+    async function loadInitialData() {
+      applyProfilToDom(profilData);
+      if (!isScriptConfigured()) {
+        allProjects = FALLBACK_PROJECTS;
+        renderProjects();
+        return;
+      }
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getData`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          applyProfilToDom(json.data.profil);
+          allProjects = Array.isArray(json.data.portofolio) ? json.data.portofolio : [];
+          renderProjects();
+          return;
+        }
+        throw new Error('Respon tidak valid');
+      } catch (err) {
+        allProjects = FALLBACK_PROJECTS;
+        renderProjects();
+      }
+    }
+
+    function filterProjects(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition';
+        } else {
+          btn.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        }
+      });
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = currentFilter === 'Semua' ? allProjects : allProjects.filter(p => p.kategori === currentFilter);
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm col-span-full">Belum ada proyek di kategori ini.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const safeId = escapeHtml(p.id);
+        const iconClass = sanitizeIcon(p.icon);
+        const techs = String(p.techStack || '').split(',').slice(0, 3)
+          .map(t => `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">${escapeHtml(t.trim())}</span>`)
+          .join('');
+        return `
+          <div onclick="openProjectModal('${safeId}')" class="glass-card rounded-2xl p-5 hover:border-emerald-500/40 transition cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition">
+                  <i class="fa-solid ${iconClass}"></i>
+                </span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-400 border border-slate-700">${escapeHtml(p.kategori)}</span>
+              </div>
+              <h3 class="font-bold text-white text-base leading-snug group-hover:text-emerald-400 transition">${escapeHtml(p.judul)}</h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-2">${escapeHtml(p.deskripsi)}</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-4 pt-3 border-t border-slate-800/80">
+              ${techs}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProjectModal(id) {
+      const p = allProjects.find(item => String(item.id) === String(id));
+      if (!p) return;
+      document.getElementById('modal-cat').textContent = p.kategori || '';
+      document.getElementById('modal-title').textContent = p.judul || '';
+      document.getElementById('modal-desc').textContent = p.deskripsi || '';
+      document.getElementById('modal-tech').innerHTML = String(p.techStack || '').split(',')
+        .filter(t => t.trim())
+        .map(t => `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-400 border border-slate-700">${escapeHtml(t.trim())}</span>`)
+        .join('');
+      const linkBtn = document.getElementById('modal-link');
+      const safeHref = sanitizeUrl(p.linkDemo);
+      if (safeHref !== '#') {
+        linkBtn.href = safeHref;
+        linkBtn.classList.remove('hidden');
+      } else {
+        linkBtn.href = '#';
+        linkBtn.classList.add('hidden');
+      }
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitPesan(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-kirim-pesan');
+      const statusEl = document.getElementById('msg-status');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+      const payload = {
+        action: 'kirimPesan',
+        nama: document.getElementById('msg-nama').value.trim(),
+        kontak: document.getElementById('msg-kontak').value.trim(),
+        pesan: document.getElementById('msg-isi').value.trim()
+      };
+      try {
+        if (!isScriptConfigured()) {
+          throw new Error('SCRIPT_URL belum dikonfigurasi di index.html.');
+        }
+        await postToGas(payload);
+        statusEl.textContent = 'Pesan Anda berhasil terkirim!';
+        statusEl.className = 'text-center text-xs text-emerald-400 mt-2';
+        statusEl.classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+      } catch (err) {
+        statusEl.textContent = err.message || 'Gagal mengirim pesan. Coba lagi.';
+        statusEl.className = 'text-center text-xs text-rose-400 mt-2';
+        statusEl.classList.remove('hidden');
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pesan';
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function loginAdmin() {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      const errEl = document.getElementById('admin-login-err');
+      errEl.classList.add('hidden');
+
+      if (!isScriptConfigured()) {
+        errEl.textContent = 'Isi SCRIPT_URL terlebih dahulu untuk login Admin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!pin) {
+        errEl.textContent = 'PIN wajib diisi.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        const json = await postToGas({ action: 'verifyAdmin', pin });
+        adminPin = pin;
+        showAdminDash(json.messages || []);
+      } catch (err) {
+        errEl.textContent = err.message || 'PIN salah';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function showAdminDash(messages) {
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dash-view').classList.remove('hidden');
+      populateProfilForm();
+      renderAdminProjects();
+      renderAdminMessages(messages);
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['porto', 'pesan', 'profil'];
+      tabs.forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-btn-${t}`).className = t === tab
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+      });
+    }
+
+    function populateProfilForm() {
+      document.getElementById('edit-prof-nama').value = profilData.nama || '';
+      document.getElementById('edit-prof-status').value = profilData.status || '';
+      document.getElementById('edit-prof-tagline').value = profilData.tagline || '';
+      document.getElementById('edit-prof-lokasi').value = profilData.lokasi || '';
+      document.getElementById('edit-prof-wa').value = profilData.whatsapp || '';
+      document.getElementById('edit-prof-bio').value = profilData.bio || '';
+    }
+
+    function startEditProject(id) {
+      const p = allProjects.find(item => String(item.id) === String(id));
+      if (!p) return;
+      document.getElementById('edit-project-id').value = p.id;
+      document.getElementById('new-judul').value = p.judul || '';
+      document.getElementById('new-kategori').value = p.kategori || 'Web App';
+      document.getElementById('new-desc').value = p.deskripsi || '';
+      document.getElementById('new-tech').value = p.techStack || '';
+      document.getElementById('new-link').value = p.linkDemo && p.linkDemo !== '#' ? p.linkDemo : '';
+      document.getElementById('porto-form-title').textContent = 'Edit Proyek';
+      document.getElementById('btn-save-project').textContent = 'Update Proyek';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+    }
+
+    function resetProjectForm() {
+      document.getElementById('edit-project-id').value = '';
+      document.getElementById('new-judul').value = '';
+      document.getElementById('new-kategori').value = 'Web App';
+      document.getElementById('new-desc').value = '';
+      document.getElementById('new-tech').value = '';
+      document.getElementById('new-link').value = '';
+      document.getElementById('porto-form-title').textContent = 'Tambah Proyek Baru';
+      document.getElementById('btn-save-project').textContent = 'Simpan ke Database';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+    }
+
+    function renderAdminProjects() {
+      document.getElementById('admin-project-list').innerHTML = allProjects.map(p => `
+        <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs gap-2">
+          <div class="min-w-0">
+            <p class="font-semibold text-white truncate">${escapeHtml(p.judul)}</p>
+            <span class="text-slate-400">${escapeHtml(p.kategori)}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="startEditProject('${escapeHtml(p.id)}')" class="text-sky-400 hover:text-sky-300 px-2 py-1" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="deleteProject('${escapeHtml(p.id)}')" class="text-rose-400 hover:text-rose-300 px-2 py-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminMessages(messages) {
+      const container = document.getElementById('admin-tab-pesan');
+      if (!messages || messages.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada pesan masuk.</p>';
+        return;
+      }
+      container.innerHTML = messages.map(m => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs space-y-1">
+          <div class="flex justify-between gap-2">
+            <span class="font-bold text-emerald-400">${escapeHtml(m.nama)}</span>
+            <span class="text-slate-500">${escapeHtml(m.tanggal)}</span>
+          </div>
+          <p class="text-sky-400">${escapeHtml(m.kontak)}</p>
+          <p class="text-slate-300 whitespace-pre-line">${escapeHtml(m.pesan)}</p>
+        </div>
+      `).join('');
+    }
+
+    async function saveProjectForm(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('porto-admin-status');
+      const editId = document.getElementById('edit-project-id').value.trim();
+      const payload = {
+        action: editId ? 'updateProject' : 'addProject',
+        pin: adminPin,
+        id: editId || undefined,
+        judul: document.getElementById('new-judul').value.trim(),
+        kategori: document.getElementById('new-kategori').value,
+        deskripsi: document.getElementById('new-desc').value.trim(),
+        techStack: document.getElementById('new-tech').value.trim(),
+        linkDemo: sanitizeUrl(document.getElementById('new-link').value),
+        icon: 'fa-code'
+      };
+      try {
+        const json = await postToGas(payload);
+        if (editId) {
+          allProjects = allProjects.map(p => String(p.id) === String(editId) ? { ...p, ...payload, id: p.id } : p);
+          statusEl.textContent = 'Proyek diperbarui.';
+        } else {
+          allProjects.push({ ...payload, id: json.id || Date.now() });
+          statusEl.textContent = 'Proyek ditambahkan.';
+        }
+        statusEl.className = 'text-xs text-emerald-400';
+        statusEl.classList.remove('hidden');
+        renderProjects();
+        renderAdminProjects();
+        resetProjectForm();
+      } catch (err) {
+        statusEl.textContent = err.message || 'Gagal menyimpan proyek.';
+        statusEl.className = 'text-xs text-rose-400';
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    async function deleteProject(id) {
+      const statusEl = document.getElementById('porto-admin-status');
+      try {
+        await postToGas({ action: 'deleteProject', pin: adminPin, id });
+        allProjects = allProjects.filter(p => String(p.id) !== String(id));
+        renderProjects();
+        renderAdminProjects();
+        statusEl.textContent = 'Proyek dihapus.';
+        statusEl.className = 'text-xs text-emerald-400';
+        statusEl.classList.remove('hidden');
+      } catch (err) {
+        statusEl.textContent = err.message || 'Gagal menghapus proyek.';
+        statusEl.className = 'text-xs text-rose-400';
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    async function saveProfilForm(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('profil-admin-status');
+      const updated = {
+        nama: document.getElementById('edit-prof-nama').value.trim(),
+        status: document.getElementById('edit-prof-status').value.trim(),
+        tagline: document.getElementById('edit-prof-tagline').value.trim(),
+        lokasi: document.getElementById('edit-prof-lokasi').value.trim(),
+        whatsapp: sanitizeWaNumber(document.getElementById('edit-prof-wa').value),
+        bio: document.getElementById('edit-prof-bio').value.trim()
+      };
+      try {
+        await postToGas({ action: 'updateProfil', pin: adminPin, profil: updated });
+        applyProfilToDom(updated);
+        statusEl.textContent = 'Profil tersimpan.';
+        statusEl.className = 'text-xs text-emerald-400';
+        statusEl.classList.remove('hidden');
+      } catch (err) {
+        statusEl.textContent = err.message || 'Gagal menyimpan profil.';
+        statusEl.className = 'text-xs text-rose-400';
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    loadInitialData();
+  </script>
+</body>
+</html>
